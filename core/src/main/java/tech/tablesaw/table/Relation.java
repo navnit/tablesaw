@@ -123,7 +123,7 @@ public abstract class Relation implements Iterable<Row> {
   /** Returns the index of the column with the given columnName */
   public int columnIndex(String columnName) {
     for (int i = 0; i < columnCount(); i++) {
-      if (columnNames().get(i).equalsIgnoreCase(columnName)) {
+      if (columnNames().get(i).equals(columnName)) {
         return i;
       }
     }
@@ -131,11 +131,11 @@ public abstract class Relation implements Iterable<Row> {
         String.format("Column %s is not present in table %s", columnName, name()));
   }
 
-  /** Returns the column with the given columnName, ignoring case */
+  /** Returns the column with the given columnName */
   public Column<?> column(String columnName) {
     for (Column<?> column : columns()) {
       String name = column.name().trim();
-      if (name.equalsIgnoreCase(columnName)) {
+      if (name.equals(columnName)) {
         return column;
       }
     }
@@ -695,7 +695,6 @@ public abstract class Relation implements Iterable<Row> {
 
   /** Returns true if a column with the given name is in this Relation */
   public boolean containsColumn(String columnName) {
-    String lowerCase = columnName.toLowerCase();
-    return columnNames().stream().anyMatch(e -> e.toLowerCase().equals(lowerCase));
+    return columnNames().stream().anyMatch(e -> e.equals(columnName));
   }
 }
