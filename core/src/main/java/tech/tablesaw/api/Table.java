@@ -278,11 +278,7 @@ public class Table extends Relation implements Iterable<Row> {
   private void validateColumn(final Column<?> newColumn) {
     Preconditions.checkNotNull(
         newColumn, "Attempted to add a null to the columns in table " + name);
-    List<String> stringList = new ArrayList<>();
-    for (String name : columnNames()) {
-      stringList.add(name.toLowerCase());
-    }
-    if (stringList.contains(newColumn.name().toLowerCase())) {
+    if (columnNames().contains(newColumn.name())) {
       String message =
           String.format(
               "Cannot add column with duplicate name %s to table %s", newColumn.name(), name);
@@ -440,7 +436,7 @@ public class Table extends Relation implements Iterable<Row> {
   public int columnIndex(String columnName) {
     int columnIndex = -1;
     for (int i = 0; i < columnList.size(); i++) {
-      if (columnList.get(i).name().equalsIgnoreCase(columnName)) {
+      if (columnList.get(i).name().equals(columnName)) {
         columnIndex = i;
         break;
       }

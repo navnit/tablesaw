@@ -362,14 +362,13 @@ public class CrossProductJoin implements JoinStrategy {
       Set<String> table1ColNames =
           Arrays.stream(cols)
               .map(Column::name)
-              .map(String::toLowerCase)
               .limit(table1.columnCount())
               .collect(Collectors.toSet());
 
       String table2Alias = TABLE_ALIAS + joinTableId.getAndIncrement();
       for (int c = table1.columnCount(); c < cols.length; c++) {
         String columnName = cols[c].name();
-        if (table1ColNames.contains(columnName.toLowerCase())) {
+        if (table1ColNames.contains(columnName)) {
           cols[c].setName(newName(table2Alias, columnName));
         }
       }
